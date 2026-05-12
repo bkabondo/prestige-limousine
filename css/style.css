@@ -121,6 +121,10 @@ body { background:#0d0d0d; color:#f5f5f5; font-family:"Inter",sans-serif; line-h
 details[open] .faq-q::after { content:"▴"; }
 .faq-a { color:#9ca3af; font-size:.8rem; margin-top:.5rem; line-height:1.7; }
 
+/* ── Quote panel pulse ── */
+#quote-panel { transition:border-color .3s; }
+#quote-panel:focus-within { border-color:rgba(201,168,76,.55); }
+
 /* ── Reveal animations ── */
 .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
 .reveal.visible { opacity:1; transform:none; }

@@ -11,87 +11,74 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold:   "#c9a84c",
-            silver: "#a8a8a8",
-            dark:   "#0d0d0d",
-            d2:     "#141414",
-            d3:     "#1c1c1c",
-            d4:     "#252525"
-          },
-          fontFamily: {
-            playfair: ['"Playfair Display"', "serif"],
-            inter:    ["Inter", "sans-serif"]
-          }
-        }
-      }
+      theme: { extend: {
+        colors: { gold:"#c9a84c", silver:"#a8a8a8", dark:"#0d0d0d", d2:"#141414", d3:"#1c1c1c", d4:"#252525" },
+        fontFamily: { playfair:['"Playfair Display"','serif'], inter:['Inter','sans-serif'] }
+      }}
     }
   </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-dark font-inter antialiased">
 
+<!-- NAV -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between">
-
     <a href="index.html" class="group flex flex-col leading-none">
       <span class="font-playfair font-bold tracking-[0.25em] text-gold text-xl">PRESTIGE</span>
       <span class="text-silver text-[0.55rem] tracking-[0.55em] uppercase">Limousine</span>
     </a>
-
     <ul class="hidden lg:flex items-center gap-8 text-sm font-inter font-medium">
-      <li><a href="index.html"    class="nav-link ">Home</a></li>
-      <li><a href="services.html" class="nav-link ">Services</a></li>
-      <li><a href="fleet.html"    class="nav-link ">Fleet</a></li>
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="fleet.html"    class="nav-link">Fleet</a></li>
       <li><a href="booking.html"  class="nav-link active">Contact</a></li>
       <li><a href="booking.html"  class="btn-gold py-2.5 px-7 text-sm ml-4">Book Now</a></li>
     </ul>
-
     <button id="menu-btn" class="lg:hidden p-2 space-y-1.5" aria-label="Toggle menu">
-      <span class="hamburger"></span>
-      <span class="hamburger"></span>
-      <span class="hamburger"></span>
+      <span class="hamburger"></span><span class="hamburger"></span><span class="hamburger"></span>
     </button>
   </div>
-
   <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/20 bg-d2">
     <div class="px-6 py-5 space-y-4 font-inter text-sm">
-      <a href="index.html"    class="block nav-link ">Home</a>
-      <a href="services.html" class="block nav-link ">Services</a>
-      <a href="fleet.html"    class="block nav-link ">Fleet</a>
+      <a href="index.html"    class="block nav-link">Home</a>
+      <a href="services.html" class="block nav-link">Services</a>
+      <a href="fleet.html"    class="block nav-link">Fleet</a>
       <a href="booking.html"  class="block nav-link active">Contact</a>
       <a href="booking.html"  class="btn-gold block text-center py-3 mt-4">Book Now</a>
     </div>
   </div>
 </nav>
 
+<!-- PAGE HERO -->
 <section class="mini-hero bg-d2 border-b border-gold/20">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
     <span class="section-label">Reservations</span>
     <h1 class="section-heading mt-2">Book Your <em class="text-gold not-italic">Ride</em></h1>
     <div class="gold-bar"></div>
     <p class="text-gray-400 mt-6 max-w-xl mx-auto text-sm leading-relaxed">
-      Complete the form below and a reservation specialist will confirm your booking within 30 minutes.
+      Fill in the form below for an instant price estimate. A specialist will confirm your booking within 30 minutes.
     </p>
   </div>
 </section>
 
+<!-- BOOKING SECTION -->
 <section class="py-24 px-4">
   <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-    <!-- Form -->
+    <!-- ── FORM ── -->
     <div class="lg:col-span-2 reveal">
       <div class="bg-d2 border border-gold/15 rounded-sm p-8">
         <h2 class="font-playfair text-2xl text-white font-bold mb-8">Reservation Details</h2>
 
-        <!-- Success message (hidden) -->
+        <!-- Success -->
         <div id="form-success" class="hidden bg-green-900/30 border border-green-500/40 rounded-sm p-5 mb-6 text-green-300 text-sm">
-          &#10003; Your reservation request has been received! A specialist will contact you within 30 minutes.
+          &#10003; Your reservation request has been received! We will contact you at the number provided within 30 minutes to confirm.
         </div>
 
         <form id="booking-form" novalidate>
+          <input type="hidden" id="quote-hidden" name="quote_amount">
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
             <div class="form-group">
@@ -110,6 +97,7 @@
               <label class="form-label" for="phone">Phone Number *</label>
               <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (404) 000-0000" required>
             </div>
+
             <div class="form-group">
               <label class="form-label" for="service">Service Type *</label>
               <select id="service" name="service" class="form-select" required>
@@ -122,6 +110,7 @@
                 <option>Other</option>
               </select>
             </div>
+
             <div class="form-group">
               <label class="form-label" for="vehicle">Preferred Vehicle</label>
               <select id="vehicle" name="vehicle" class="form-select">
@@ -135,6 +124,7 @@
                 <option>Help me choose</option>
               </select>
             </div>
+
             <div class="form-group">
               <label class="form-label" for="date">Pickup Date *</label>
               <input type="date" id="date" name="date" class="form-input" required>
@@ -143,22 +133,40 @@
               <label class="form-label" for="time">Pickup Time *</label>
               <input type="time" id="time" name="time" class="form-input" required>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="pickup">Pickup Location *</label>
-              <input type="text" id="pickup" name="pickup" class="form-input" placeholder="Address or airport terminal" required>
+
+            <div class="form-group" id="hours-group" style="display:none">
+              <label class="form-label" for="hours">Duration (hours)</label>
+              <select id="hours" name="hours" class="form-select">
+                <option value="1">1 hour</option>
+                <option value="2">2 hours</option>
+                <option value="3">3 hours</option>
+                <option value="4">4 hours</option>
+                <option value="5">5 hours</option>
+                <option value="6">6 hours</option>
+                <option value="8">8 hours</option>
+                <option value="10">10 hours</option>
+              </select>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="dropoff">Drop-off Location</label>
-              <input type="text" id="dropoff" name="dropoff" class="form-input" placeholder="Address or hotel name">
-            </div>
+
             <div class="form-group">
               <label class="form-label" for="passengers">Number of Passengers *</label>
               <select id="passengers" name="passengers" class="form-select" required>
                 <option value="" disabled selected>Select&hellip;</option>
-                <option>1</option><option>2</option><option>3</option><option>4</option>
-                <option>5</option><option>6</option><option>7&ndash;10</option>
-                <option>11&ndash;14</option><option>15+</option>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="8">7&ndash;8</option><option value="10">9&ndash;10</option>
+                <option value="14">11&ndash;14</option><option value="20">15&ndash;20</option>
+                <option value="30">21+</option>
               </select>
+            </div>
+
+            <div class="form-group md:col-span-2">
+              <label class="form-label" for="pickup">Pickup Location *</label>
+              <input type="text" id="pickup" name="pickup" class="form-input" placeholder="Address, hotel, or airport terminal" required>
+            </div>
+            <div class="form-group md:col-span-2">
+              <label class="form-label" for="dropoff">Drop-off Location</label>
+              <input type="text" id="dropoff" name="dropoff" class="form-input" placeholder="Address or hotel name">
             </div>
             <div class="form-group">
               <label class="form-label" for="flight">Flight Number (if applicable)</label>
@@ -166,34 +174,66 @@
             </div>
 
           </div>
+
           <div class="form-group mt-2">
             <label class="form-label" for="notes">Special Requests</label>
-            <textarea id="notes" name="notes" class="form-textarea" placeholder="Child seat, specific amenities, decorations, multiple stops&hellip;"></textarea>
+            <textarea id="notes" name="notes" class="form-textarea" placeholder="Child seat, champagne, decorations, multiple stops, accessibility needs&hellip;"></textarea>
           </div>
 
           <button type="submit" class="btn-gold w-full py-4 text-base mt-4 font-semibold tracking-wide">
             Send Reservation Request &rarr;
           </button>
           <p class="text-gray-500 text-xs mt-3 text-center">
-            We will confirm your booking by phone or email within 30 minutes.
+            We will confirm your booking by phone (+1&nbsp;682&nbsp;247&nbsp;6998) or email within 30 minutes.
           </p>
         </form>
       </div>
     </div>
 
-    <!-- Contact sidebar -->
+    <!-- ── SIDEBAR ── -->
     <div class="space-y-6 reveal" style="animation-delay:.15s">
 
+      <!-- Live Quote Panel -->
+      <div id="quote-panel" class="bg-d2 border border-gold/30 rounded-sm p-6">
+        <h3 class="font-playfair text-lg text-white font-bold mb-1">Instant Quote</h3>
+        <p class="text-gray-500 text-xs mb-5">Updates as you fill the form</p>
+
+        <div id="quote-empty" class="text-gray-500 text-sm py-4 text-center">
+          &#8594; Select a service to see your estimate
+        </div>
+
+        <div id="quote-content" class="hidden">
+          <p class="text-gold text-xs tracking-widest uppercase mb-4" id="q-service"></p>
+          <div class="space-y-2 text-sm border-b border-gold/15 pb-4 mb-4">
+            <div class="flex justify-between"><span class="text-gray-400">Base rate</span><span class="text-white" id="q-base">—</span></div>
+            <div class="flex justify-between" id="q-hours-row"><span class="text-gray-400">Hourly rate</span><span class="text-white" id="q-hours">—</span></div>
+            <div class="flex justify-between" id="q-vehicle-row"><span class="text-gray-400">Vehicle upgrade</span><span class="text-white" id="q-vehicle">—</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Tax (8%)</span><span class="text-white" id="q-tax">—</span></div>
+          </div>
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-white font-semibold">Estimated Total</span>
+            <span class="text-gold font-playfair font-bold text-2xl" id="q-total">—</span>
+          </div>
+          <div class="flex justify-between text-xs text-gray-500 mb-4">
+            <span>Suggested gratuity (18%)</span>
+            <span id="q-gratuity">—</span>
+          </div>
+          <p class="text-xs text-gray-600 italic" id="q-note"></p>
+          <p class="text-xs text-gray-600 mt-2">&#8505; Final quote confirmed at booking. Gratuity not included in total.</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
       <div class="bg-d2 border border-gold/15 rounded-sm p-6">
         <h3 class="font-playfair text-lg text-white font-bold mb-4">Contact Us Directly</h3>
         <ul class="space-y-4 text-sm">
           <li>
             <span class="block text-gold text-xs tracking-widest uppercase mb-1">Phone / WhatsApp</span>
-            <a href="tel:+14045550100" class="text-white hover:text-gold transition-colors">+1 (404) 555-0100</a>
+            <a href="tel:+16822476998" class="text-white hover:text-gold transition-colors">+1 (682) 247-6998</a>
           </li>
           <li>
             <span class="block text-gold text-xs tracking-widest uppercase mb-1">Email</span>
-            <a href="mailto:reservations@prestigelimo.com" class="text-white hover:text-gold transition-colors">reservations@prestigelimo.com</a>
+            <a href="mailto:kabondobenjamin11@gmail.com" class="text-white hover:text-gold transition-colors text-xs break-all">kabondobenjamin11@gmail.com</a>
           </li>
           <li>
             <span class="block text-gold text-xs tracking-widest uppercase mb-1">Service Area</span>
@@ -206,24 +246,25 @@
         </ul>
       </div>
 
+      <!-- FAQ -->
       <div class="bg-d2 border border-gold/15 rounded-sm p-6">
-        <h3 class="font-playfair text-lg text-white font-bold mb-4">Frequently Asked Questions</h3>
-        <div class="space-y-4 text-sm">
+        <h3 class="font-playfair text-lg text-white font-bold mb-4">FAQ</h3>
+        <div class="space-y-1 text-sm">
           <details class="faq-item">
             <summary class="faq-q">How far in advance should I book?</summary>
-            <p class="faq-a">We recommend 24&ndash;48 hours for standard bookings. For weddings or large fleets, 2&ndash;4 weeks ahead ensures availability.</p>
+            <p class="faq-a">24&ndash;48 hours for standard bookings. Weddings or large fleets: 2&ndash;4 weeks ahead.</p>
           </details>
           <details class="faq-item">
-            <summary class="faq-q">Do you track flights for airport pickups?</summary>
-            <p class="faq-a">Yes. We monitor your flight in real time and adjust pickup accordingly &mdash; no extra charge.</p>
+            <summary class="faq-q">Do you track flights?</summary>
+            <p class="faq-a">Yes. We monitor your flight in real time and adjust pickup time accordingly &mdash; no extra charge.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">What is your cancellation policy?</summary>
             <p class="faq-a">Free cancellation up to 4 hours before pickup. Late cancellations may incur a partial fee.</p>
           </details>
           <details class="faq-item">
-            <summary class="faq-q">Are gratuities included?</summary>
-            <p class="faq-a">Gratuity is not included in the quoted rate. 15&ndash;20% is customary and greatly appreciated.</p>
+            <summary class="faq-q">Is gratuity included?</summary>
+            <p class="faq-a">Gratuity is not included. 15&ndash;20% is customary and greatly appreciated by our chauffeurs.</p>
           </details>
         </div>
       </div>
@@ -232,80 +273,31 @@
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer class="bg-d2 border-t border-gold/20 pt-16 pb-8">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-
-      <div class="lg:col-span-1">
-        <div class="flex flex-col mb-4">
-          <span class="font-playfair font-bold tracking-[0.25em] text-gold text-xl">PRESTIGE</span>
-          <span class="text-silver text-[0.55rem] tracking-[0.55em] uppercase">Limousine</span>
-        </div>
-        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-          Atlanta&rsquo;s premier luxury transportation service since 2009. Professional, punctual, and unmatched in elegance.
-        </p>
-        <div class="flex gap-3">
-          <a href="#" class="social-btn" aria-label="Facebook">f</a>
-          <a href="#" class="social-btn" aria-label="Instagram">in</a>
-          <a href="#" class="social-btn" aria-label="Twitter">x</a>
-        </div>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Services</h4>
-        <ul class="space-y-2 text-sm text-gray-400">
-          <li><a href="services.html#airport"   class="footer-link">Airport Transfers</a></li>
-          <li><a href="services.html#corporate" class="footer-link">Corporate Travel</a></li>
-          <li><a href="services.html#weddings"  class="footer-link">Weddings</a></li>
-          <li><a href="services.html#events"    class="footer-link">Events &amp; Concerts</a></li>
-          <li><a href="services.html"           class="footer-link">Hourly Charters</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Our Fleet</h4>
-        <ul class="space-y-2 text-sm text-gray-400">
-          <li><a href="fleet.html#sedans"    class="footer-link">Luxury Sedans</a></li>
-          <li><a href="fleet.html#suvs"      class="footer-link">Executive SUVs</a></li>
-          <li><a href="fleet.html#sprinters" class="footer-link">Sprinter Vans</a></li>
-          <li><a href="fleet.html#stretch"   class="footer-link">Stretch Limousines</a></li>
-          <li><a href="fleet.html"           class="footer-link">Mini Coaches</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Contact</h4>
-        <ul class="space-y-3 text-sm text-gray-400">
-          <li class="flex items-start gap-2">
-            <span class="text-gold mt-0.5">&#9742;</span>
-            <a href="tel:+14045550100" class="footer-link">+1 (404) 555-0100</a>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="text-gold mt-0.5">&#9993;</span>
-            <a href="mailto:reservations@prestigelimo.com" class="footer-link">reservations@prestigelimo.com</a>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="text-gold mt-0.5">&#9679;</span>
-            <span>Atlanta, GA &amp; Surrounding Areas</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="text-gold mt-0.5">&#9201;</span>
-            <span>Available 24/7, 365 days a year</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
     <div class="border-t border-gold/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600">
       <p>&copy; 2025 Prestige Limousine. All rights reserved.</p>
       <div class="flex gap-6">
-        <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
-        <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
-        <a href="#" class="hover:text-gold transition-colors">Sitemap</a>
+        <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+        <a href="services.html" class="hover:text-gold transition-colors">Services</a>
+        <a href="fleet.html" class="hover:text-gold transition-colors">Fleet</a>
+        <a href="admin.html" class="hover:text-gold transition-colors">Admin</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- App scripts -->
+<script src="js/config.js"></script>
+<script src="js/pricing.js"></script>
 <script src="js/script.js"></script>
+<script src="js/booking.js"></script>
 </body>
 </html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Prestige Limousine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { gold: '#c9a84c', dark: '#0d0d0d', d2: '#141414', d3: '#1c1c1c' },
+        fontFamily: { playfair: ['"Playfair Display"', 'serif'], inter: ['Inter','sans-serif'] }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="bg-dark font-inter antialiased min-h-screen">
+
+<!-- ══════ LOGIN SCREEN ══════ -->
+<div id="login-screen" class="min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="flex flex-col items-center mb-2">
+        <span class="font-playfair font-bold tracking-[0.25em] text-gold text-2xl">PRESTIGE</span>
+        <span class="text-silver text-[0.55rem] tracking-[0.55em] uppercase">Limousine</span>
+      </div>
+      <p class="text-gray-500 text-sm mt-2">Admin Portal</p>
+    </div>
+
+    <div class="bg-d2 border border-gold/20 rounded-sm p-8">
+      <h2 class="font-playfair text-xl text-white font-bold mb-6">Sign In</h2>
+
+      <div id="login-error" class="hidden bg-red-900/30 border border-red-500/40 rounded-sm p-3 mb-5 text-red-300 text-sm"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input type="email" id="login-email" class="form-input" value="kabondobenjamin11@gmail.com" required>
+        </div>
+        <div class="form-group mt-4">
+          <label class="form-label" for="login-pass">Password</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-gold w-full py-3 mt-6 font-semibold tracking-wide">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+
+    <p class="text-center text-gray-600 text-xs mt-4">
+      Restricted access — authorized personnel only
+    </p>
+  </div>
+</div>
+
+<!-- ══════ DASHBOARD ══════ -->
+<div id="dashboard" class="hidden">
+
+  <!-- Top bar -->
+  <header class="bg-d2 border-b border-gold/20 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+    <div class="flex items-center gap-4">
+      <div class="flex flex-col leading-none">
+        <span class="font-playfair font-bold tracking-[0.2em] text-gold text-lg">PRESTIGE</span>
+        <span class="text-silver text-[0.5rem] tracking-[0.5em] uppercase">Admin Dashboard</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="admin-email-display" class="text-gray-400 text-sm hidden md:block"></span>
+      <a href="index.html" class="text-gray-500 text-sm hover:text-gold transition-colors">← View Site</a>
+      <button id="signout-btn" class="btn-outline text-xs px-4 py-2">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-10">
+
+    <!-- Stats row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div class="stat-card"><span class="stat-card-label">Total Bookings</span><span id="stat-total" class="stat-card-num">—</span></div>
+      <div class="stat-card"><span class="stat-card-label">Pending</span><span id="stat-pending" class="stat-card-num text-yellow-400">—</span></div>
+      <div class="stat-card"><span class="stat-card-label">Confirmed</span><span id="stat-confirmed" class="stat-card-num text-green-400">—</span></div>
+      <div class="stat-card"><span class="stat-card-label">Est. Revenue</span><span id="stat-revenue" class="stat-card-num text-gold">—</span></div>
+    </div>
+
+    <!-- Filters + Export -->
+    <div class="flex flex-wrap gap-3 mb-6 items-center justify-between">
+      <div class="flex flex-wrap gap-3">
+        <select id="filter-status" class="filter-select">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <select id="filter-service" class="filter-select">
+          <option value="">All Services</option>
+          <option>Airport Transfer</option>
+          <option>Corporate Travel</option>
+          <option>Wedding Transportation</option>
+          <option>Concert / Event</option>
+          <option>Hourly Charter</option>
+        </select>
+        <input type="date" id="filter-date" class="filter-select" title="Filter by pickup date">
+        <button id="clear-filters" class="text-xs text-gold hover:text-gold/70 transition-colors px-2">Clear</button>
+      </div>
+      <button id="export-btn" class="btn-outline text-xs px-5 py-2">Export CSV</button>
+    </div>
+
+    <!-- Bookings table -->
+    <div class="bg-d2 border border-gold/15 rounded-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm" id="bookings-table">
+          <thead>
+            <tr class="border-b border-gold/20 text-left">
+              <th class="th">Date &amp; Time</th>
+              <th class="th">Client</th>
+              <th class="th">Contact</th>
+              <th class="th">Service</th>
+              <th class="th">Vehicle</th>
+              <th class="th">Pickup</th>
+              <th class="th">Quote</th>
+              <th class="th">Status</th>
+              <th class="th">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body">
+            <tr><td colspan="9" class="text-center py-12 text-gray-500">Loading bookings…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p id="no-bookings" class="hidden text-center text-gray-500 py-12">No bookings match your filters.</p>
+
+  </main>
+</div>
+
+<!-- ══════ DETAIL MODAL ══════ -->
+<div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="modal-backdrop"></div>
+  <div class="relative bg-d2 border border-gold/25 rounded-sm w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto z-10">
+    <button id="modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">&times;</button>
+    <h2 class="font-playfair text-xl text-white font-bold mb-6">Booking Details</h2>
+    <div id="modal-content" class="space-y-3 text-sm"></div>
+    <div class="mt-6 flex gap-3 flex-wrap">
+      <button class="status-btn btn-gold text-xs px-4 py-2" data-status="confirmed">&#10003; Confirm</button>
+      <button class="status-btn btn-outline text-xs px-4 py-2" data-status="completed">Mark Completed</button>
+      <button class="status-btn text-xs px-4 py-2 border border-red-500/40 text-red-400 rounded-sm hover:bg-red-500/10 transition-colors" data-status="cancelled">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

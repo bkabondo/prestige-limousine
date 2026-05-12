@@ -1,0 +1,26 @@
+/* Prestige Limousine — Admin Styles */
+
+/* ── Stat cards ── */
+.stat-card { background:#141414; border:1px solid rgba(201,168,76,.15); border-radius:4px; padding:1.25rem 1.5rem; }
+.stat-card-label { display:block; font-size:.65rem; color:#6b7280; letter-spacing:.3em; text-transform:uppercase; margin-bottom:.5rem; }
+.stat-card-num { display:block; font-family:"Playfair Display",serif; font-size:2rem; font-weight:700; color:#fff; line-height:1; }
+
+/* ── Filter controls ── */
+.filter-select { background:#1c1c1c; border:1px solid rgba(201,168,76,.2); color:#d1d5db; padding:.45rem .75rem; border-radius:2px; font-size:.8rem; font-family:"Inter",sans-serif; cursor:pointer; }
+.filter-select:focus { outline:none; border-color:#c9a84c; }
+
+/* ── Table ── */
+.th { padding:.75rem 1rem; font-size:.65rem; color:#c9a84c; letter-spacing:.15em; text-transform:uppercase; font-weight:600; white-space:nowrap; }
+.td { padding:.85rem 1rem; border-top:1px solid rgba(255,255,255,.05); vertical-align:top; font-size:.82rem; color:#9ca3af; }
+.table-row { transition:background .15s; cursor:default; }
+.table-row:hover { background:rgba(201,168,76,.04); }
+
+/* ── Status badges ── */
+.status-badge { display:inline-block; padding:.2rem .6rem; border-radius:2px; font-size:.65rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.status-pending   { background:rgba(234,179,8,.15);   color:#eab308; border:1px solid rgba(234,179,8,.3); }
+.status-confirmed { background:rgba(34,197,94,.15);   color:#22c55e; border:1px solid rgba(34,197,94,.3); }
+.status-completed { background:rgba(99,102,241,.15);  color:#818cf8; border:1px solid rgba(99,102,241,.3); }
+.status-cancelled { background:rgba(239,68,68,.12);   color:#f87171; border:1px solid rgba(239,68,68,.25); }
+
+/* ── Unread dot ── */
+.unread-dot { display:inline-block; width:7px; height:7px; background:#c9a84c; border-radius:50%; margin-right:6px; vertical-align:middle; margin-top:-2px; }
