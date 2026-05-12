@@ -1,0 +1,131 @@
+/* Prestige Limousine — Custom Styles */
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:#0d0d0d; color:#f5f5f5; font-family:"Inter",sans-serif; line-height:1.6; overflow-x:hidden; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:#0d0d0d; }
+::-webkit-scrollbar-thumb { background:#c9a84c; border-radius:3px; }
+
+/* ── Navbar ── */
+#navbar { border-bottom:1px solid transparent; transition:background .35s,border-color .35s,backdrop-filter .35s; }
+#navbar.scrolled { background:rgba(13,13,13,.97); backdrop-filter:blur(14px); border-color:rgba(201,168,76,.18); }
+
+/* ── Hamburger ── */
+.hamburger { display:block; width:22px; height:2px; background:#c9a84c; border-radius:1px; transition:all .3s; }
+
+/* ── Nav links ── */
+.nav-link { color:#9ca3af; text-decoration:none; transition:color .2s; padding-bottom:3px; position:relative; }
+.nav-link:hover,.nav-link.active { color:#c9a84c; }
+.nav-link.active::after { content:""; position:absolute; bottom:0; left:0; right:0; height:1px; background:#c9a84c; }
+
+/* ── Buttons ── */
+.btn-gold { display:inline-block; background:#c9a84c; color:#0d0d0d; font-weight:700; letter-spacing:.06em; text-decoration:none; border-radius:2px; transition:background .2s,transform .2s; }
+.btn-gold:hover { background:#e8c97a; transform:translateY(-1px); }
+.btn-gold-sm { display:inline-block; background:#c9a84c; color:#0d0d0d; font-size:.8rem; font-weight:700; letter-spacing:.04em; padding:.5rem 1.25rem; border-radius:2px; text-decoration:none; transition:background .2s; }
+.btn-gold-sm:hover { background:#e8c97a; }
+.btn-outline { display:inline-block; border:1px solid #c9a84c; color:#c9a84c; font-weight:700; letter-spacing:.06em; text-decoration:none; border-radius:2px; transition:background .2s,color .2s; }
+.btn-outline:hover { background:#c9a84c; color:#0d0d0d; }
+
+/* ── Section typography ── */
+.section-label { display:block; font-size:.7rem; color:#c9a84c; letter-spacing:.45em; text-transform:uppercase; margin-bottom:.75rem; }
+.section-heading { font-family:"Playfair Display",serif; font-size:clamp(1.8rem,5vw,3rem); font-weight:700; color:#fff; line-height:1.2; }
+.gold-bar { width:60px; height:2px; background:linear-gradient(90deg,transparent,#c9a84c,transparent); margin:1.25rem auto 0; }
+
+/* ── Hero ── */
+.hero-bg { background:radial-gradient(ellipse at 50% 0%,#1a1208 0%,#0d0d0d 70%); }
+.hero-grid { background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px); background-size:60px 60px; }
+
+/* ── Stats ── */
+.stat-item { text-align:center; }
+.stat-num { display:block; font-family:"Playfair Display",serif; font-size:2rem; font-weight:700; color:#c9a84c; line-height:1; }
+.stat-label { display:block; font-size:.6rem; color:#6b7280; letter-spacing:.3em; text-transform:uppercase; margin-top:.4rem; }
+
+/* ── Scroll hint ── */
+.scroll-hint { opacity:.7; animation:floatY 2s ease-in-out infinite; }
+@keyframes floatY { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(7px); } }
+
+/* ── Service cards ── */
+.service-card { display:block; background:#141414; border:1px solid rgba(201,168,76,.15); border-radius:4px; padding:2rem; text-decoration:none; transition:transform .3s,border-color .3s,background .3s; }
+.service-card:hover { transform:translateY(-6px); border-color:rgba(201,168,76,.45); background:#1a1a1a; }
+.service-icon { font-size:2rem; margin-bottom:1rem; }
+.service-title { font-family:"Playfair Display",serif; font-size:1.15rem; font-weight:700; color:#fff; margin-bottom:.6rem; }
+.service-desc { font-size:.875rem; color:#9ca3af; line-height:1.7; margin-bottom:1rem; }
+.service-link { font-size:.8rem; color:#c9a84c; font-weight:600; letter-spacing:.05em; }
+
+/* ── Why cards ── */
+.why-card { background:#0d0d0d; border:1px solid rgba(201,168,76,.1); border-radius:4px; padding:2rem; transition:border-color .3s,transform .3s; }
+.why-card:hover { border-color:rgba(201,168,76,.35); transform:translateY(-4px); }
+.why-icon { font-size:1.75rem; margin-bottom:1rem; }
+.why-title { font-family:"Playfair Display",serif; font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:.5rem; }
+.why-desc { font-size:.875rem; color:#9ca3af; line-height:1.7; }
+
+/* ── Fleet cards ── */
+.fleet-card { background:#141414; border:1px solid rgba(201,168,76,.15); border-radius:4px; overflow:hidden; transition:transform .3s,border-color .3s; }
+.fleet-card:hover { transform:translateY(-6px); border-color:rgba(201,168,76,.4); }
+.fleet-img-wrap { overflow:hidden; }
+.fleet-img { width:100%; height:220px; object-fit:cover; transition:transform .4s; }
+.fleet-card:hover .fleet-img { transform:scale(1.05); }
+.fleet-info { padding:1.5rem; }
+.fleet-cat { display:inline-block; font-size:.62rem; color:#c9a84c; letter-spacing:.32em; text-transform:uppercase; margin-bottom:.4rem; }
+.fleet-name { font-family:"Playfair Display",serif; font-size:1.15rem; font-weight:700; color:#fff; margin-bottom:.5rem; }
+.fleet-desc { font-size:.85rem; color:#9ca3af; line-height:1.7; margin-bottom:1rem; }
+.fleet-specs { display:flex; gap:.6rem; flex-wrap:wrap; font-size:.72rem; color:#6b7280; }
+
+/* ── Testimonials ── */
+.testimonial-card { background:#141414; border:1px solid rgba(201,168,76,.15); border-radius:4px; padding:2rem; transition:border-color .3s; }
+.testimonial-card:hover { border-color:rgba(201,168,76,.4); }
+.stars { color:#c9a84c; font-size:1rem; letter-spacing:.12em; margin-bottom:1rem; }
+.testi-quote { font-size:.875rem; color:#d1d5db; line-height:1.8; font-style:italic; margin-bottom:1.5rem; }
+.testi-author { display:flex; align-items:center; gap:.75rem; }
+.author-avatar { width:48px; height:48px; border-radius:50%; border:2px solid rgba(201,168,76,.4); object-fit:cover; }
+.author-name { font-size:.875rem; font-weight:600; color:#fff; }
+.author-role { font-size:.72rem; color:#6b7280; }
+
+/* ── CTA section ── */
+.cta-section { background:linear-gradient(135deg,#141414 0%,#1a1208 50%,#141414 100%); border-top:1px solid rgba(201,168,76,.2); border-bottom:1px solid rgba(201,168,76,.2); }
+
+/* ── Footer ── */
+.footer-heading { font-family:"Playfair Display",serif; font-size:.8rem; font-weight:700; color:#c9a84c; text-transform:uppercase; letter-spacing:.12em; margin-bottom:1rem; }
+.footer-link { color:#9ca3af; text-decoration:none; transition:color .2s; }
+.footer-link:hover { color:#c9a84c; }
+.social-btn { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid rgba(201,168,76,.3); color:#c9a84c; font-weight:700; font-size:.85rem; text-decoration:none; border-radius:2px; transition:background .2s,border-color .2s; }
+.social-btn:hover { background:rgba(201,168,76,.15); border-color:#c9a84c; }
+
+/* ── Page mini-hero ── */
+.mini-hero { padding:8rem 1rem 4rem; }
+
+/* ── Services page ── */
+.check-item { display:flex; align-items:flex-start; gap:.6rem; font-size:.875rem; color:#d1d5db; }
+.check-item::before { content:none; }
+
+/* ── Fleet amenity cards ── */
+.amenity-card { background:#141414; border:1px solid rgba(201,168,76,.12); border-radius:4px; padding:1.25rem; text-align:center; font-size:.8rem; color:#a8a8a8; display:flex; flex-direction:column; align-items:center; gap:.5rem; transition:border-color .3s; }
+.amenity-card:hover { border-color:rgba(201,168,76,.35); color:#c9a84c; }
+
+/* ── Booking form ── */
+.form-group { margin-bottom:1.1rem; }
+.form-label { display:block; font-size:.7rem; color:#c9a84c; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.45rem; }
+.form-input,.form-select,.form-textarea { width:100%; background:#1c1c1c; border:1px solid rgba(201,168,76,.2); color:#f5f5f5; padding:.75rem 1rem; border-radius:2px; font-family:"Inter",sans-serif; font-size:.9rem; transition:border-color .2s; }
+.form-input:focus,.form-select:focus,.form-textarea:focus { outline:none; border-color:#c9a84c; }
+.form-select { cursor:pointer; }
+.form-textarea { resize:vertical; min-height:110px; }
+.form-select option { background:#1c1c1c; }
+
+/* ── FAQ ── */
+.faq-item { border-bottom:1px solid rgba(201,168,76,.1); padding:.75rem 0; }
+.faq-q { cursor:pointer; color:#fff; font-size:.875rem; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+.faq-q::after { content:"▾"; color:#c9a84c; font-size:.75rem; }
+details[open] .faq-q::after { content:"▴"; }
+.faq-a { color:#9ca3af; font-size:.8rem; margin-top:.5rem; line-height:1.7; }
+
+/* ── Reveal animations ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ── Hero entrance animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:none; } }
+.anim-fade { animation:fadeUp .8s ease forwards; }
+.anim-up { opacity:0; animation:fadeUp .8s ease forwards; animation-fill-mode:both; }

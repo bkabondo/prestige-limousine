@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Prestige Limousine Atlanta</title>
+  <meta name="description" content="Atlanta premier luxury chauffeured transportation. Airport transfers, corporate travel, weddings, and events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:   "#c9a84c",
+            silver: "#a8a8a8",
+            dark:   "#0d0d0d",
+            d2:     "#141414",
+            d3:     "#1c1c1c",
+            d4:     "#252525"
+          },
+          fontFamily: {
+            playfair: ['"Playfair Display"', "serif"],
+            inter:    ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark font-inter antialiased">
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between">
+
+    <a href="index.html" class="group flex flex-col leading-none">
+      <span class="font-playfair font-bold tracking-[0.25em] text-gold text-xl">PRESTIGE</span>
+      <span class="text-silver text-[0.55rem] tracking-[0.55em] uppercase">Limousine</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-8 text-sm font-inter font-medium">
+      <li><a href="index.html"    class="nav-link ">Home</a></li>
+      <li><a href="services.html" class="nav-link active">Services</a></li>
+      <li><a href="fleet.html"    class="nav-link ">Fleet</a></li>
+      <li><a href="booking.html"  class="nav-link ">Contact</a></li>
+      <li><a href="booking.html"  class="btn-gold py-2.5 px-7 text-sm ml-4">Book Now</a></li>
+    </ul>
+
+    <button id="menu-btn" class="lg:hidden p-2 space-y-1.5" aria-label="Toggle menu">
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/20 bg-d2">
+    <div class="px-6 py-5 space-y-4 font-inter text-sm">
+      <a href="index.html"    class="block nav-link ">Home</a>
+      <a href="services.html" class="block nav-link active">Services</a>
+      <a href="fleet.html"    class="block nav-link ">Fleet</a>
+      <a href="booking.html"  class="block nav-link ">Contact</a>
+      <a href="booking.html"  class="btn-gold block text-center py-3 mt-4">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="mini-hero bg-d2 border-b border-gold/20">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+    <span class="section-label">What We Do</span>
+    <h1 class="section-heading mt-2">Our <em class="text-gold not-italic">Services</em></h1>
+    <div class="gold-bar"></div>
+    <p class="text-gray-400 mt-6 max-w-xl mx-auto text-sm leading-relaxed">
+      From single executive pickups to multi-vehicle wedding fleets, we have the perfect solution for every occasion.
+    </p>
+  </div>
+</section>
+
+<!-- AIRPORT TRANSFER -->
+<section id="airport" class="py-24 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <img src="https://placehold.co/700x480/141414/c9a84c?text=Airport+Transfer"
+           alt="Black Mercedes S-Class waiting curbside at Hartsfield-Jackson Atlanta International Airport arrivals terminal, driver holding a name sign under warm overhead lighting"
+           class="rounded-sm w-full border border-gold/15">
+    </div>
+    <div class="reveal" style="animation-delay:.15s">
+      <span class="section-label">Case Study &mdash; Executive Travel</span>
+      <h2 class="section-heading mt-1">Airport <em class="text-gold not-italic">Transfers</em></h2>
+      <div class="gold-bar" style="margin-left:0"></div>
+      <p class="text-gray-400 mt-6 leading-relaxed">
+        Michael arrives at Hartsfield-Jackson at 11 PM after a long international flight. Before he even reaches baggage claim, his Prestige chauffeur is waiting &mdash; suited, holding a personalized sign, ready to handle every bag.
+      </p>
+      <p class="text-gray-400 mt-4 leading-relaxed">
+        No waiting, no stress. The S-Class is climate-controlled, bottled water is chilled, and a seamless ride to his downtown hotel takes 22 minutes. This is what every airport transfer should feel like.
+      </p>
+      <ul class="mt-6 space-y-3">
+        <li class="check-item">&#10003; Real-time flight tracking &mdash; we adjust for any delay</li>
+        <li class="check-item">&#10003; Meet-and-greet service at the arrivals gate</li>
+        <li class="check-item">&#10003; Complimentary wait time (up to 60 minutes)</li>
+        <li class="check-item">&#10003; All Atlanta-area airports serviced</li>
+      </ul>
+      <a href="booking.html" class="btn-gold inline-block mt-8 px-8 py-3">Book Airport Transfer</a>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE -->
+<section id="corporate" class="py-24 px-4 bg-d2">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal order-2 lg:order-1">
+      <span class="section-label">Executive &amp; Corporate</span>
+      <h2 class="section-heading mt-1">Corporate <em class="text-gold not-italic">Travel</em></h2>
+      <div class="gold-bar" style="margin-left:0"></div>
+      <p class="text-gray-400 mt-6 leading-relaxed">
+        For C-suite executives, board members, and high-value client visits, only the finest transportation will do. Our corporate accounts receive dedicated account managers, priority dispatch, and monthly consolidated billing.
+      </p>
+      <p class="text-gray-400 mt-4 leading-relaxed">
+        Whether it&rsquo;s a roadshow across Atlanta, transporting overseas investors, or a discreet pickup after a private dinner, our chauffeurs are trained in professional etiquette and total confidentiality.
+      </p>
+      <ul class="mt-6 space-y-3">
+        <li class="check-item">&#10003; Dedicated corporate account management</li>
+        <li class="check-item">&#10003; Priority booking and flexible scheduling</li>
+        <li class="check-item">&#10003; Monthly billing &amp; detailed invoicing</li>
+        <li class="check-item">&#10003; NDA-ready chauffeurs for sensitive meetings</li>
+      </ul>
+      <a href="booking.html" class="btn-gold inline-block mt-8 px-8 py-3">Request Corporate Quote</a>
+    </div>
+    <div class="reveal order-1 lg:order-2" style="animation-delay:.15s">
+      <img src="https://placehold.co/700x480/141414/c9a84c?text=Corporate+Travel"
+           alt="Suited executive stepping into a black Cadillac Escalade outside a glass office tower, briefcase in hand, chauffeur holding the rear door open"
+           class="rounded-sm w-full border border-gold/15">
+    </div>
+  </div>
+</section>
+
+<!-- WEDDINGS -->
+<section id="weddings" class="py-24 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <img src="https://placehold.co/700x480/141414/c9a84c?text=Wedding+Fleet"
+           alt="Fleet of four identical white Mercedes Sprinters decorated with floral arrangements parked elegantly outside a historic Atlanta wedding venue at golden hour"
+           class="rounded-sm w-full border border-gold/15">
+    </div>
+    <div class="reveal" style="animation-delay:.15s">
+      <span class="section-label">Case Study &mdash; Wedding Planner</span>
+      <h2 class="section-heading mt-1">Wedding <em class="text-gold not-italic">Transportation</em></h2>
+      <div class="gold-bar" style="margin-left:0"></div>
+      <p class="text-gray-400 mt-6 leading-relaxed">
+        Sarah is coordinating a 120-guest wedding and needs four Sprinters to shuttle guests between the ceremony venue and reception hall. She calls Prestige, and within hours has a full coordination plan, decorated vehicles, and guaranteed on-time departures.
+      </p>
+      <p class="text-gray-400 mt-4 leading-relaxed">
+        On the day, every Sprinter arrives spotless with white floral d&eacute;cor. Guests board feeling like VIPs. The bride&rsquo;s vintage Rolls Royce-style arrival is the talk of the evening.
+      </p>
+      <ul class="mt-6 space-y-3">
+        <li class="check-item">&#10003; Custom vehicle decorations included</li>
+        <li class="check-item">&#10003; Multi-vehicle coordination for entire parties</li>
+        <li class="check-item">&#10003; Bridal party sedan &amp; guest shuttle packages</li>
+        <li class="check-item">&#10003; Red-carpet arrival experiences</li>
+      </ul>
+      <a href="booking.html" class="btn-gold inline-block mt-8 px-8 py-3">Plan Wedding Transport</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS & CONCERTS -->
+<section id="events" class="py-24 px-4 bg-d2">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal order-2 lg:order-1">
+      <span class="section-label">Case Study &mdash; Group Concert Night</span>
+      <h2 class="section-heading mt-1">Events &amp; <em class="text-gold not-italic">Concerts</em></h2>
+      <div class="gold-bar" style="margin-left:0"></div>
+      <p class="text-gray-400 mt-6 leading-relaxed">
+        Jordan and 11 friends are headed to a sold-out concert at State Farm Arena. Instead of Uber surge pricing and parking nightmares, they book our 12-passenger stretch limousine. The party starts the moment they step inside.
+      </p>
+      <p class="text-gray-400 mt-4 leading-relaxed">
+        Champagne chilled, Bluetooth connected to their playlist, and a designated driver means everyone enjoys the night fully. After the show, their chauffeur is waiting at the agreed pickup point &mdash; no scrambling, no stress.
+      </p>
+      <ul class="mt-6 space-y-3">
+        <li class="check-item">&#10003; Stretch limos for groups up to 20</li>
+        <li class="check-item">&#10003; Complimentary champagne &amp; amenities on request</li>
+        <li class="check-item">&#10003; Post-event pickup coordination</li>
+        <li class="check-item">&#10003; Sporting events, galas, proms &amp; more</li>
+      </ul>
+      <a href="booking.html" class="btn-gold inline-block mt-8 px-8 py-3">Book Event Transport</a>
+    </div>
+    <div class="reveal order-1 lg:order-2" style="animation-delay:.15s">
+      <img src="https://placehold.co/700x480/141414/c9a84c?text=Concert+Stretch+Limo"
+           alt="Long black stretch limousine parked outside State Farm Arena in Atlanta at night, neon lights reflecting on its polished exterior, group of friends stepping out in formal attire"
+           class="rounded-sm w-full border border-gold/15">
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 px-4 cta-section">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <h2 class="section-heading">Every Ride, <em class="text-gold not-italic">Exceptional</em></h2>
+    <div class="gold-bar"></div>
+    <p class="text-gray-300 mt-6 mb-10">Contact us to discuss your specific transportation needs. We tailor every booking to your exact requirements.</p>
+    <a href="booking.html" class="btn-gold px-10 py-4">Get a Custom Quote</a>
+  </div>
+</section>
+
+<footer class="bg-d2 border-t border-gold/20 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <div class="lg:col-span-1">
+        <div class="flex flex-col mb-4">
+          <span class="font-playfair font-bold tracking-[0.25em] text-gold text-xl">PRESTIGE</span>
+          <span class="text-silver text-[0.55rem] tracking-[0.55em] uppercase">Limousine</span>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Atlanta&rsquo;s premier luxury transportation service since 2009. Professional, punctual, and unmatched in elegance.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">in</a>
+          <a href="#" class="social-btn" aria-label="Twitter">x</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="services.html#airport"   class="footer-link">Airport Transfers</a></li>
+          <li><a href="services.html#corporate" class="footer-link">Corporate Travel</a></li>
+          <li><a href="services.html#weddings"  class="footer-link">Weddings</a></li>
+          <li><a href="services.html#events"    class="footer-link">Events &amp; Concerts</a></li>
+          <li><a href="services.html"           class="footer-link">Hourly Charters</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Our Fleet</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="fleet.html#sedans"    class="footer-link">Luxury Sedans</a></li>
+          <li><a href="fleet.html#suvs"      class="footer-link">Executive SUVs</a></li>
+          <li><a href="fleet.html#sprinters" class="footer-link">Sprinter Vans</a></li>
+          <li><a href="fleet.html#stretch"   class="footer-link">Stretch Limousines</a></li>
+          <li><a href="fleet.html"           class="footer-link">Mini Coaches</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li class="flex items-start gap-2">
+            <span class="text-gold mt-0.5">&#9742;</span>
+            <a href="tel:+14045550100" class="footer-link">+1 (404) 555-0100</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-gold mt-0.5">&#9993;</span>
+            <a href="mailto:reservations@prestigelimo.com" class="footer-link">reservations@prestigelimo.com</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-gold mt-0.5">&#9679;</span>
+            <span>Atlanta, GA &amp; Surrounding Areas</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-gold mt-0.5">&#9201;</span>
+            <span>Available 24/7, 365 days a year</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gold/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600">
+      <p>&copy; 2025 Prestige Limousine. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-gold transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
